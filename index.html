@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triple J's Car Rental — Lipa City, Batangas</title>
+  <meta name="description" content="Reliable cars, affordable rates, and hassle-free service. Triple J's Car Rental serving Lipa City and Batangas since 2025." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & BASE ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --black:    #080808;
+      --dark:     #111111;
+      --card:     #161616;
+      --border:   rgba(201,160,80,0.18);
+      --gold:     #C9A050;
+      --gold-lt:  #DDB96A;
+      --gold-dim: rgba(201,160,80,0.12);
+      --white:    #F5F0E8;
+      --muted:    #9A9080;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Outfit', sans-serif;
+      --nav-h: 76px;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--gold); color: var(--black); }
+
+    img { display: block; max-width: 100%; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── SCROLLBAR ──────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── UTILITY ────────────────────────────────────────────────── */
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 32px; }
+    .gold { color: var(--gold); }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,160,80,0.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover { background: var(--gold-dim); transform: translateY(-2px); }
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── NOISE OVERLAY ──────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAVIGATION ─────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-h);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-logo img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .nav-logo-text strong {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    .nav-logo-text span {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { margin-left: 12px; padding: 10px 22px; font-size: 11px; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+
+    /* mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .mobile-menu.open { opacity: 1; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute;
+      top: 28px; right: 32px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* ── HERO ───────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: #080808;
+      transform-origin: center;
+      overflow: hidden;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,160,80,0.07) 0%, transparent 70%),
+                  linear-gradient(to top, rgba(8,8,8,1) 0%, rgba(8,8,8,0.3) 60%, transparent 100%);
+      z-index: 1;
+    }
+    .hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 80px;
+      max-width: 780px;
+      animation: fadeUp 1s 0.2s both;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-motto {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(245,240,232,0.7);
+      max-width: 520px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px; right: 40px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s infinite;
+    }
+
+    /* ── STATS BAR ──────────────────────────────────────────────── */
+    #stats {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 20px 24px;
+      position: relative;
+      animation: fadeUp 0.8s both;
+    }
+    .stat-item + .stat-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: var(--border);
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── FLEET ──────────────────────────────────────────────────── */
+    #fleet {
+      padding: 110px 0 90px;
+    }
+    .fleet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 60px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .car-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s, box-shadow 0.35s;
+      position: relative;
+      cursor: pointer;
+    }
+    .car-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,160,80,0.45);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,160,80,0.12);
+    }
+    .car-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 300px;
+      background: #0f0f0f;
+    }
+    .car-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .car-card:hover .car-img-wrap img { transform: scale(1.05); }
+    .car-tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 2px;
+    }
+    .car-body {
+      padding: 24px 28px 28px;
+    }
+    .car-brand {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .car-name {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .car-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .car-feat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .car-feat svg { flex-shrink: 0; }
+    .car-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .car-rate {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .car-rate strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .car-book {
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .car-book:hover { background: var(--gold); color: var(--black); }
+
+    /* ── WHY US ──────────────────────────────────────────────────── */
+    #why {
+      padding: 90px 0 110px;
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-left {}
+    .why-desc {
+      font-size: 1.05rem;
+      color: rgba(245,240,232,0.65);
+      margin: 20px 0 44px;
+      line-height: 1.8;
+    }
+    .why-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .pillar {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px 22px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .pillar:hover {
+      border-color: rgba(201,160,80,0.35);
+      background: var(--gold-dim);
+    }
+    .pillar-icon {
+      width: 42px; height: 42px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: var(--gold);
+    }
+    .pillar h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .pillar p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .why-right {
+      position: relative;
+    }
+    .why-img-stack {
+      position: relative;
+      height: 520px;
+    }
+    .why-img-main {
+      position: absolute;
+      top: 0; left: 0; right: 60px; bottom: 60px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .why-img-main img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .why-img-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 55%;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 3px solid var(--black);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .why-img-accent img {
+      width: 100%; height: 200px;
+      object-fit: cover;
+    }
+    .why-badge {
+      position: absolute;
+      top: 32px; right: 0;
+      background: var(--gold);
+      color: var(--black);
+      padding: 18px 22px;
+      text-align: center;
+      border-radius: 4px;
+      font-weight: 700;
+      line-height: 1.3;
+      z-index: 2;
+    }
+    .why-badge strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+    }
+    .why-badge span {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── REVIEWS MARQUEE ─────────────────────────────────────────── */
+    #reviews {
+      padding: 110px 0;
+      overflow: hidden;
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .reviews-header .section-label { justify-content: center; }
+    .reviews-header .section-label::before { display: none; }
+    .reviews-header .section-title { margin-bottom: 14px; }
+    .reviews-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .marquee-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: marquee-fwd 60s linear infinite;
+    }
+    .marquee-track.reverse {
+      animation: marquee-rev 65s linear infinite;
+    }
+    .marquee-track:hover,
+    .marquee-track.reverse:hover {
+      animation-play-state: paused;
+    }
+    .review-photo {
+      width: 220px;
+      height: 220px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .review-photo:hover {
+      border-color: var(--gold);
+      transform: scale(1.03);
+      z-index: 2;
+    }
+    .review-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+    }
+    .lb-close {
+      position: absolute;
+      top: 24px; right: 28px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 32px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .lb-close:hover { opacity: 1; }
+
+    /* ── CALENDARS ───────────────────────────────────────────────── */
+    #calendars {
+      padding: 90px 0 110px;
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .cal-header .section-label { justify-content: center; }
+    .cal-header .section-label::before { display: none; }
+    .cal-header .section-title { margin-bottom: 14px; }
+    .cal-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .cal-item {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .cal-item:hover {
+      border-color: rgba(201,160,80,0.4);
+      transform: translateY(-4px);
+    }
+    .cal-label {
+      background: var(--card);
+      padding: 12px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-item img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    /* ── CONTACT ─────────────────────────────────────────────────── */
+    #contact {
+      padding: 110px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-left {}
+    .contact-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 18px 0 44px;
+      line-height: 1.8;
+    }
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:first-child { border-top: 1px solid var(--border); }
+    .contact-icon {
+      width: 42px; height: 42px;
+      flex-shrink: 0;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+    .contact-item-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--white);
+      line-height: 1.5;
+    }
+    .contact-item-value a { transition: color 0.2s; }
+    .contact-item-value a:hover { color: var(--gold); }
+
+    .contact-right {}
+    .contact-form-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 40px;
+    }
+    .contact-form-title {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .contact-form-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%;
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 13px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .form-control:focus { border-color: var(--gold); }
+    .form-control::placeholder { color: rgba(154,144,128,0.5); }
+    textarea.form-control { height: 110px; resize: vertical; }
+    select.form-control { cursor: pointer; appearance: none; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit {
+      width: 100%;
+      margin-top: 8px;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 36px;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 11px 18px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--white);
+      transition: all 0.25s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    #footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 36px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand {}
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .footer-logo img {
+      width: 48px; height: 48px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .footer-logo span {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .footer-tagline {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 280px;
+    }
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-contact-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .footer-contact-list svg { flex-shrink: 0; margin-top: 2px; color: var(--gold); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(154,144,128,0.6);
+    }
+    .footer-copy span { color: var(--gold); }
+    .footer-love {
+      font-size: 12px;
+      color: rgba(154,144,128,0.4);
+    }
+
+    /* ── SCROLL TO TOP ────────────────────────────────────────────── */
+    #scrollTop {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 46px; height: 46px;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 999;
+    }
+    #scrollTop.visible { opacity: 1; transform: translateY(0); }
+    #scrollTop:hover { background: var(--gold-lt); transform: translateY(-3px); }
+
+    /* ── ANIMATIONS ──────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    @keyframes marquee-fwd {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes marquee-rev {
+      from { transform: translateX(-50%); }
+      to   { transform: translateX(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .why-inner { grid-template-columns: 1fr; gap: 48px; }
+      .why-right { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .cal-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(3)::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-title { font-size: 3rem; }
+      .fleet-header { flex-direction: column; align-items: flex-start; }
+      .fleet-grid { grid-template-columns: 1fr; }
+      .why-pillars { grid-template-columns: 1fr; }
+      .cal-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-scroll { display: none; }
+      .review-photo { width: 175px; height: 175px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ─── NAVBAR ───────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="images/TripleJLogo.jpg" alt="Triple J's Car Rental Logo" />
+        <div class="nav-logo-text">
+          <strong>Triple J's</strong>
+          <span>Car Rental · Lipa City</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#fleet">Our Fleet</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#calendars">Availability</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-gold nav-cta">Book a Car</a>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#fleet" class="mobile-link">Fleet</a>
+  <a href="#why" class="mobile-link">Why Us</a>
+  <a href="#reviews" class="mobile-link">Reviews</a>
+  <a href="#calendars" class="mobile-link">Availability</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="#contact" class="btn btn-gold" style="margin-top:12px;">Book a Car</a>
+</div>
+
+<!-- ─── HERO ──────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg">
+    <svg class="hero-bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="glow1" cx="65%" cy="35%" r="45%">
+          <stop offset="0%" stop-color="#C9A050" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#C9A050" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glow2" cx="20%" cy="70%" r="35%">
+          <stop offset="0%" stop-color="#C9A050" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#C9A050" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(201,160,80,0.06)" stroke-width="0.5"/>
+        </pattern>
+        <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#C9A050" stop-opacity="0"/>
+          <stop offset="30%" stop-color="#C9A050" stop-opacity="0.5"/>
+          <stop offset="70%" stop-color="#C9A050" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#C9A050" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lineGradV" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C9A050" stop-opacity="0"/>
+          <stop offset="40%" stop-color="#C9A050" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#C9A050" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#grid)"/>
+      <rect width="1440" height="900" fill="url(#glow1)"/>
+      <rect width="1440" height="900" fill="url(#glow2)"/>
+      <line x1="600" y1="0" x2="1440" y2="520" stroke="rgba(201,160,80,0.08)" stroke-width="1"/>
+      <line x1="700" y1="0" x2="1440" y2="440" stroke="rgba(201,160,80,0.05)" stroke-width="0.5"/>
+      <line x1="500" y1="0" x2="1440" y2="600" stroke="rgba(201,160,80,0.04)" stroke-width="0.5"/>
+      <line x1="0" y1="600" x2="900" y2="0" stroke="rgba(201,160,80,0.03)" stroke-width="0.5"/>
+      <rect x="0" y="420" width="1440" height="1" fill="url(#lineGrad)" opacity="0.6"/>
+      <rect x="0" y="421" width="1440" height="1" fill="url(#lineGrad)" opacity="0.2"/>
+      <rect x="840" y="0" width="1" height="900" fill="url(#lineGradV)" opacity="0.5"/>
+      <circle cx="1080" cy="200" r="340" fill="none" stroke="rgba(201,160,80,0.07)" stroke-width="1"/>
+      <circle cx="1080" cy="200" r="240" fill="none" stroke="rgba(201,160,80,0.05)" stroke-width="0.5"/>
+      <circle cx="1080" cy="200" r="150" fill="none" stroke="rgba(201,160,80,0.04)" stroke-width="0.5"/>
+      <polygon points="840,415 850,425 840,435 830,425" fill="none" stroke="rgba(201,160,80,0.45)" stroke-width="1"/>
+      <polygon points="840,410 855,425 840,440 825,425" fill="none" stroke="rgba(201,160,80,0.15)" stroke-width="0.5"/>
+      <path d="M1380 20 L1420 20 L1420 60" fill="none" stroke="rgba(201,160,80,0.2)" stroke-width="1.5"/>
+      <path d="M60 840 L20 840 L20 800" fill="none" stroke="rgba(201,160,80,0.2)" stroke-width="1.5"/>
+      <circle cx="320" cy="200" r="1.5" fill="rgba(201,160,80,0.3)"/>
+      <circle cx="1200" cy="620" r="1.5" fill="rgba(201,160,80,0.25)"/>
+      <circle cx="960" cy="80" r="1" fill="rgba(201,160,80,0.4)"/>
+      <circle cx="200" cy="450" r="1" fill="rgba(201,160,80,0.2)"/>
+      <circle cx="1350" cy="380" r="1.5" fill="rgba(201,160,80,0.2)"/>
+      <text x="900" y="520" font-size="320" font-family="Georgia, serif" font-weight="700" fill="rgba(201,160,80,0.025)" text-anchor="middle" letter-spacing="-10">JJJ</text>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">Proudly Serving Lipa City &amp; Batangas</div>
+      <h1 class="hero-title">
+        Drive With<br /><em>Confidence</em><br />Every Trip
+      </h1>
+      <p class="hero-motto">Reliable cars, affordable rates, and hassle-free service — your smooth journey starts here.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          Call Now
+        </a>
+        <a href="#fleet" class="btn btn-outline">
+          View Our Fleet
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll Down</div>
+</section>
+
+<!-- ─── STATS BAR ─────────────────────────────────────────────────── -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-count="93">0</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.1s">
+        <div class="stat-number" data-count="7">0</div>
+        <div class="stat-label">Cars in Fleet</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.2s">
+        <div class="stat-number" data-count="6">0+</div>
+        <div class="stat-label">Months Operating</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.3s">
+        <div class="stat-number">5★</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FLEET ─────────────────────────────────────────────────────── -->
+<section id="fleet">
+  <div class="container">
+    <div class="fleet-header reveal">
+      <div>
+        <div class="section-label">Our Fleet</div>
+        <h2 class="section-title">Choose Your<br /><span class="gold">Perfect Ride</span></h2>
+      </div>
+      <p style="max-width:360px;color:var(--muted);font-size:0.95rem;line-height:1.7;">
+        A curated selection of well-maintained, clean vehicles ready for every occasion — from city drives to road trips.
+      </p>
+    </div>
+
+    <div class="fleet-grid">
+
+      <!-- MG5 Sedan -->
+      <div class="car-card reveal">
+        <div class="car-img-wrap">
+          <img src="images/MG5_Sedan.jpg" alt="MG5 Sedan" loading="lazy" />
+          <div class="car-tag">Sedan</div>
+        </div>
+        <div class="car-body">
+          <div class="car-brand">MG</div>
+          <div class="car-name">MG5 Sedan</div>
+          <div class="car-features">
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> 5 Seats</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Fuel Efficient</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> City &amp; Highway</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-rate">
+              <strong>Inquire for Rate</strong>
+              Contact us
+            </div>
+            <a href="#contact" class="car-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MG5 Sedan White -->
+      <div class="car-card reveal" style="transition-delay:0.08s">
+        <div class="car-img-wrap">
+          <img src="images/MG5_Sedan_White.jpg" alt="MG5 Sedan White" loading="lazy" />
+          <div class="car-tag">Sedan</div>
+        </div>
+        <div class="car-body">
+          <div class="car-brand">MG</div>
+          <div class="car-name">MG5 Sedan <small style="font-size:1rem;color:var(--muted);">White</small></div>
+          <div class="car-features">
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> 5 Seats</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Fuel Efficient</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> City &amp; Highway</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-rate">
+              <strong>Inquire for Rate</strong>
+              Contact us
+            </div>
+            <a href="#contact" class="car-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mitsubishi Xpander -->
+      <div class="car-card reveal" style="transition-delay:0.12s">
+        <div class="car-img-wrap">
+          <img src="images/Mitsubishi_Xpander.jpg" alt="Mitsubishi Xpander" loading="lazy" />
+          <div class="car-tag">MPV</div>
+        </div>
+        <div class="car-body">
+          <div class="car-brand">Mitsubishi</div>
+          <div class="car-name">Xpander</div>
+          <div class="car-features">
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> 7 Seats</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Spacious MPV</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Family Trips</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-rate">
+              <strong>Inquire for Rate</strong>
+              Contact us
+            </div>
+            <a href="#contact" class="car-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mitsubishi Xpander Cross -->
+      <div class="car-card reveal" style="transition-delay:0.16s">
+        <div class="car-img-wrap">
+          <img src="images/Mitsubishi_Xpander_Cross.jpg" alt="Mitsubishi Xpander Cross" loading="lazy" />
+          <div class="car-tag">Crossover MPV</div>
+        </div>
+        <div class="car-body">
+          <div class="car-brand">Mitsubishi</div>
+          <div class="car-name">Xpander Cross</div>
+          <div class="car-features">
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> 7 Seats</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> AWD Crossover</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Adventure Ready</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-rate">
+              <strong>Inquire for Rate</strong>
+              Contact us
+            </div>
+            <a href="#contact" class="car-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mirage G4 -->
+      <div class="car-card reveal" style="transition-delay:0.2s">
+        <div class="car-img-wrap">
+          <img src="images/Mirageg4.jpg" alt="Mitsubishi Mirage G4" loading="lazy" />
+          <div class="car-tag">Subcompact</div>
+        </div>
+        <div class="car-body">
+          <div class="car-brand">Mitsubishi</div>
+          <div class="car-name">Mirage G4</div>
+          <div class="car-features">
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> 5 Seats</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Eco-Friendly</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Budget Pick</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-rate">
+              <strong>Inquire for Rate</strong>
+              Contact us
+            </div>
+            <a href="#contact" class="car-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toyota Vios -->
+      <div class="car-card reveal" style="transition-delay:0.24s">
+        <div class="car-img-wrap">
+          <img src="images/Toyota_Vios.jpg" alt="Toyota Vios" loading="lazy" />
+          <div class="car-tag">Sedan</div>
+        </div>
+        <div class="car-body">
+          <div class="car-brand">Toyota</div>
+          <div class="car-name">Vios</div>
+          <div class="car-features">
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> 5 Seats</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Trusted & Reliable</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> City Driving</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-rate">
+              <strong>Inquire for Rate</strong>
+              Contact us
+            </div>
+            <a href="#contact" class="car-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honda BR-V -->
+      <div class="car-card reveal" style="transition-delay:0.28s">
+        <div class="car-img-wrap">
+          <img src="images/Honda_Brv.jpg" alt="Honda BR-V" loading="lazy" />
+          <div class="car-tag">Subcompact SUV</div>
+        </div>
+        <div class="car-body">
+          <div class="car-brand">Honda</div>
+          <div class="car-name">BR-V</div>
+          <div class="car-features">
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> 7 Seats</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Versatile SUV</span>
+            <span class="car-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> All-Around</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-rate">
+              <strong>Inquire for Rate</strong>
+              Contact us
+            </div>
+            <a href="#contact" class="car-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY US ─────────────────────────────────────────────────────── -->
+<section id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left reveal">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">Your Ride,<br /><span class="gold">Our Commitment</span></h2>
+        <p class="why-desc">
+          At Triple J's Car Rental, every booking is backed by our personal commitment to make your journey smooth, safe, and stress-free. We believe great service starts before you even get in the car.
+        </p>
+        <div class="why-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Well-Maintained</h4>
+            <p>All vehicles are regularly serviced and cleaned for your safety and comfort.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><text x="3" y="19" font-size="18" font-weight="700" font-family="serif" stroke="none" fill="currentColor">₱</text></svg>
+            </div>
+            <h4>Affordable Rates</h4>
+            <p>Competitive pricing with no hidden charges — what you see is what you pay.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h4>Hassle-Free</h4>
+            <p>Simple booking process — just message us and we'll handle the rest.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h4>Meet in Lipa</h4>
+            <p>Convenient meetup in Lipa, Batangas — easy access for local and inter-city trips.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-right reveal" style="transition-delay:0.2s">
+        <div class="why-img-stack">
+          <div class="why-img-main">
+            <img src="images/HeroPicture.jpg" alt="Car Rental Service" />
+          </div>
+          <div class="why-img-accent">
+            <img src="images/Mitsubishi_Xpander.jpg" alt="Xpander" />
+          </div>
+          <div class="why-badge">
+            <strong>Est.</strong>
+            <span>September 2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS MARQUEE ───────────────────────────────────────────── -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <div class="section-label">Client Reviews</div>
+      <h2 class="section-title">Real Clients,<br /><span class="gold">Real Smiles</span></h2>
+      <p class="reviews-sub">Over 93 happy customers and counting — see the faces behind the five-star service.</p>
+    </div>
+  </div>
+
+  <div class="marquee-wrapper" id="marqueeWrapper" style="margin-top: 48px;">
+    <div class="marquee-track" id="track1"></div>
+    <div class="marquee-track reverse" id="track2"></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <img id="lbImg" src="" alt="Review" />
+</div>
+
+<!-- ─── CALENDARS ─────────────────────────────────────────────────── -->
+<section id="calendars">
+  <div class="container">
+    <div class="cal-header reveal">
+      <div class="section-label">Booking Track Record</div>
+      <h2 class="section-title">Trusted Since<br /><span class="gold">Day One</span></h2>
+      <p class="cal-sub">A snapshot of our booking history — proof of the trust our clients place in Triple J's month after month.</p>
+    </div>
+
+    <div class="cal-grid">
+      <div class="cal-item reveal" onclick="openLightbox('images/OctoberCalendar2025.jpg')">
+        <div class="cal-label">October 2025</div>
+        <img src="images/OctoberCalendar2025.jpg" alt="October 2025 Bookings" loading="lazy" />
+      </div>
+      <div class="cal-item reveal" style="transition-delay:0.08s" onclick="openLightbox('images/NovemberCalendar2025.jpg')">
+        <div class="cal-label">November 2025</div>
+        <img src="images/NovemberCalendar2025.jpg" alt="November 2025 Bookings" loading="lazy" />
+      </div>
+      <div class="cal-item reveal" style="transition-delay:0.12s" onclick="openLightbox('images/DecemberCalendar2025.jpg')">
+        <div class="cal-label">December 2025</div>
+        <img src="images/DecemberCalendar2025.jpg" alt="December 2025 Bookings" loading="lazy" />
+      </div>
+      <div class="cal-item reveal" style="transition-delay:0.16s" onclick="openLightbox('images/JanuaryCalendar2026.jpg')">
+        <div class="cal-label">January 2026</div>
+        <img src="images/JanuaryCalendar2026.jpg" alt="January 2026 Bookings" loading="lazy" />
+      </div>
+      <div class="cal-item reveal" style="transition-delay:0.2s" onclick="openLightbox('images/FebruaryCalendar2026.jpg')">
+        <div class="cal-label">February 2026</div>
+        <img src="images/FebruaryCalendar2026.jpg" alt="February 2026 Bookings" loading="lazy" />
+      </div>
+      <div class="cal-item reveal" style="transition-delay:0.24s" onclick="openLightbox('images/MarchCalendar2026.jpg')">
+        <div class="cal-label">March 2026</div>
+        <img src="images/MarchCalendar2026.jpg" alt="March 2026 Bookings" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ───────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Ready to<br /><span class="gold">Hit the Road?</span></h2>
+        <p class="contact-desc">
+          Reach out through any channel and we'll get back to you right away. We're available for inquiries, bookings, and any questions about our fleet.
+        </p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Phone / Viber</div>
+              <div class="contact-item-value"><a href="tel:+639764514673">+63 976 451 4673</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:jayveeleovergara07@gmail.com">jayveeleovergara07@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Facebook Messenger</div>
+              <div class="contact-item-value"><a href="https://www.facebook.com/profile.php?id=61581446674687" target="_blank" rel="noopener">Triple J's Car Rental Lipa City</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-value">Rizal Street Sitio Kapalaran,<br />Mataasnakahoy, Batangas 4223</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Meetup Location</div>
+              <div class="contact-item-value">Lipa City, Batangas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.facebook.com/profile.php?id=61581446674687" target="_blank" rel="noopener" class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Follow on Facebook
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right reveal" style="transition-delay:0.15s">
+        <div class="contact-form-wrap">
+          <div class="contact-form-title">Send an Inquiry</div>
+          <div class="contact-form-sub">Fill in the details below and we'll reach out to confirm your booking.</div>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Your name" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Phone / Viber</label>
+              <input type="tel" class="form-control" placeholder="+63 9XX XXX XXXX" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="your@email.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Pick-Up Date</label>
+              <input type="date" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Return Date</label>
+              <input type="date" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Vehicle Preference</label>
+            <select class="form-control">
+              <option value="" disabled selected>Select a vehicle</option>
+              <option>MG5 Sedan (Black)</option>
+              <option>MG5 Sedan (White)</option>
+              <option>Mitsubishi Xpander</option>
+              <option>Mitsubishi Xpander Cross</option>
+              <option>Mitsubishi Mirage G4</option>
+              <option>Toyota Vios</option>
+              <option>Honda BR-V</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message / Notes</label>
+            <textarea class="form-control" placeholder="Destination, pick-up point, special requests…"></textarea>
+          </div>
+          <a href="mailto:jayveeleovergara07@gmail.com" class="btn btn-gold form-submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Send Inquiry
+          </a>
+          <p style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted);">
+            Or message us directly on <a href="https://www.facebook.com/profile.php?id=61581446674687" style="color:var(--gold);" target="_blank">Facebook Messenger</a> for a faster response.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────── -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="images/TripleJLogo.jpg" alt="Triple J's Car Rental" />
+          <span>Triple J's Car Rental</span>
+        </div>
+        <p class="footer-tagline">
+          Reliable cars, affordable rates, and hassle-free service — your smooth journey starts here.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#fleet">Our Fleet</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#reviews">Client Reviews</a></li>
+          <li><a href="#calendars">Booking History</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Our Fleet</div>
+        <ul class="footer-links">
+          <li><a href="#fleet">MG5 Sedan</a></li>
+          <li><a href="#fleet">Mitsubishi Xpander</a></li>
+          <li><a href="#fleet">Xpander Cross</a></li>
+          <li><a href="#fleet">Mirage G4</a></li>
+          <li><a href="#fleet">Toyota Vios</a></li>
+          <li><a href="#fleet">Honda BR-V</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-contact-list">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            +63 976 451 4673
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            jayveeleovergara07@gmail.com
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Lipa City, Batangas
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025–2026 <span>Triple J's Car Rental Lipa City</span>. All rights reserved.</p>
+      <p class="footer-love">Proudly serving Batangas since September 2025.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── SCROLL TO TOP ─────────────────────────────────────────────── -->
+<button id="scrollTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────────────────────────── -->
+<script>
+  /* ── NAV SCROLL ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  /* ── SCROLL TO TOP ── */
+  document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── MOBILE MENU ── */
+  const menu = document.getElementById('mobileMenu');
+  document.getElementById('hamburgerBtn').addEventListener('click', () => {
+    menu.style.display = 'flex';
+    requestAnimationFrame(() => menu.classList.add('open'));
+  });
+  const closeMenu = () => {
+    menu.classList.remove('open');
+    setTimeout(() => menu.style.display = 'none', 300);
+  };
+  document.getElementById('mobileClose').addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+  /* ── REVEAL ON SCROLL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── COUNT UP ── */
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        if (!target) return;
+        let current = 0;
+        const step = Math.ceil(target / 50);
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current + (el.nextSibling && el.nextSibling.textContent.includes('+') ? '+' : '');
+          if (current >= target) clearInterval(timer);
+        }, 30);
+        countObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+  /* Hero parallax removed — using SVG design */
+
+  /* ── BUILD REVIEW MARQUEES ── */
+  (function buildMarquees() {
+    const all = [];
+    all.push('images/ThankyouReview.jpg');
+    for (let i = 1; i <= 93; i++) {
+      all.push(`images/ThankyouReview${i}.jpg`);
+    }
+
+    // Shuffle for variety
+    for (let i = all.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [all[i], all[j]] = [all[j], all[i]];
+    }
+
+    const half = Math.ceil(all.length / 2);
+    const row1 = all.slice(0, half);
+    const row2 = all.slice(half);
+
+    function buildRow(track, imgs) {
+      // Duplicate for infinite scroll
+      const doubled = [...imgs, ...imgs];
+      doubled.forEach(src => {
+        const div = document.createElement('div');
+        div.className = 'review-photo';
+        div.onclick = () => openLightbox(src);
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'Happy Client Review';
+        img.loading = 'lazy';
+        div.appendChild(img);
+        track.appendChild(div);
+      });
+    }
+
+    buildRow(document.getElementById('track1'), row1);
+    buildRow(document.getElementById('track2'), row2);
+  })();
+
+  /* ── LIGHTBOX ── */
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lbImg').src = src;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* ── FORM SUBMIT ── */
+  document.querySelector('.form-submit').addEventListener('click', function(e) {
+    const nameEl = document.querySelector('input[placeholder="Your name"]');
+    const phoneEl = document.querySelector('input[placeholder="+63 9XX XXX XXXX"]');
+    const carEl = document.querySelector('select.form-control');
+    const msgEl = document.querySelector('textarea.form-control');
+    if (!nameEl.value.trim() || !phoneEl.value.trim()) {
+      e.preventDefault();
+      alert('Please fill in your name and contact number before sending.');
+      return;
+    }
+    const subject = `Car Rental Inquiry — ${carEl.value || 'Open'}`;
+    const body = `Name: ${nameEl.value}\nPhone: ${phoneEl.value}\nVehicle: ${carEl.value}\n\n${msgEl.value}`;
+    this.href = `mailto:jayveeleovergara07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+</body>
+</html>
